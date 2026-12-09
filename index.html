@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simon Deng 作品集</title>
+<meta name="description" content="Simon Deng 鄧家丞｜影像創作者 Filmmaker｜拍攝・剪輯・3D 動態・AI 視覺特效">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simon Deng 作品集">
+<meta property="og:description" content="影像創作者 Filmmaker｜拍攝・剪輯・3D 動態・AI 視覺特效">
+<meta property="og:url" content="https://platypusd312.github.io/simondeng/">
+<meta property="og:image" content="https://platypusd312.github.io/simondeng/media/reel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A dark, scroll-driven film portfolio that reads like a visual book. A loading counter lifts like a curtain onto a showreel that grows to full screen; each film then plays in its own reveal: a shutter, an iris, vertical phone frames drifting in parallax and a horizontal film strip. Clicking a film opens it large. A short bio and contact sit at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Archivo:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed and cinematic, a screening you scroll through
+   IDEA a visual book: each spread is one film, turning the page is the cut, the end is a credit roll
+   PICTURE the real films playing at their true 16:9 and 9:16 shapes, opened by curtain, shutter, iris, parallax and a film strip
+   COLOUR ground #070707, ink #ebe6de, grey #8f8a82, record red #d8402c on timecode, progress and cursor only
+   TYPE Cormorant Garamond for the name and titles, Noto Serif TC for Chinese display, Archivo and Noto Sans TC for meta
+   LAYOUT each chapter fills one screen with frame above a ruled meta row; on a phone frames go full width */
+:root{color-scheme:dark;--bg:#070707;--ink:#ebe6de;--mute:#8f8a82;--dim:#57534e;--line:#1f1f1f;--rec:#d8402c;--g:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+video,img{display:block;width:100%;height:100%;object-fit:cover}
+.pad{padding-left:var(--g);padding-right:var(--g)}
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;animation:gr 1s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.loader{position:fixed;inset:0;z-index:60;background:#0b0b0b;display:flex;align-items:flex-end;justify-content:space-between;padding:var(--g);font:500 15px/1 "Archivo",sans-serif;color:var(--mute)}
+.loader b{font:500 clamp(64px,12vw,180px)/.8 "Cormorant Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;mix-blend-mode:difference;color:#fff}
+nav a{text-decoration:none;font:500 15px/1 "Archivo",sans-serif;padding:10px 0;position:relative}
+nav div{display:flex;gap:28px}
+nav div a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.6,0,.2,1)}
+nav div a:hover::after{transform:scaleX(1);transform-origin:left}
+.intro{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.reel{position:absolute;inset:0;overflow:hidden}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 22%,transparent 50%,rgba(0,0,0,.75) 100%)}
+.tc{position:absolute;top:82px;right:var(--g);z-index:3;font:500 13px/1 "Archivo",sans-serif;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.tc::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rec);margin-right:8px;vertical-align:1px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.name{position:absolute;left:var(--g);bottom:clamp(84px,13vh,140px);z-index:3;margin:0;transform-origin:left bottom}
+.name h1{font:500 clamp(76px,15.5vw,250px)/.82 "Cormorant Garamond",serif;letter-spacing:-.035em;margin:0}
+.ln{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.19em}
+.ln>span{display:inline-block}
+.meta{position:absolute;left:var(--g);right:var(--g);bottom:clamp(24px,4vh,40px);z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;border-top:1px solid rgba(255,255,255,.22);padding-top:16px;font:400 14px/1.3 "Archivo","Noto Sans TC",sans-serif;color:rgba(255,255,255,.75)}
+.meta>:nth-child(2){text-align:center}
+.play{justify-self:end;display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;font:500 14px/1 "Archivo",sans-serif;cursor:pointer;min-height:44px;padding:0}
+.play b{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:grid;place-items:center;transition:background .3s,color .3s}
+.play:hover b,.play:focus-visible b{background:#fff;color:#000}
+.play:focus-visible{outline:none}
+.gap{height:clamp(120px,22vh,240px)}
+.chap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;padding-bottom:18px;position:relative}
+.chap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#2b2b2b;transform-origin:left;transform:scaleX(var(--line,1))}
+.chap h2{margin:0;font:500 clamp(28px,3.4vw,52px)/1.05 "Noto Serif TC",serif;letter-spacing:.02em}
+.chap span{font:400 14px/1.4 "Archivo",sans-serif;color:var(--mute);text-align:right}
+.feat{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center}
+.ghost{position:absolute;top:44%;left:0;transform:translateY(-50%);white-space:nowrap;font:500 clamp(140px,24vw,400px)/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px rgba(235,230,222,.12);pointer-events:none;letter-spacing:-.03em}
+.ff{position:relative;z-index:1;width:min(84vw,calc(66svh * 16 / 9))}
+.frame{position:relative;overflow:hidden;background:#111;cursor:pointer}
+.frame:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.ff .frame{aspect-ratio:16/9}
+.frame .fmt{position:absolute;right:12px;top:12px;z-index:2;font:500 12px/1 "Archivo",sans-serif;color:rgba(255,255,255,.75);padding:5px 8px;background:rgba(0,0,0,.35);border-radius:2px}
+.info{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px 24px;margin-top:18px;align-items:end}
+.info .m{overflow:hidden}
+.info .m>*{display:block}
+.info h3{margin:0;font:500 clamp(26px,2.4vw,40px)/1.15 "Noto Serif TC",serif;white-space:nowrap}
+.info dt{font:400 12px/1.4 "Archivo",sans-serif;color:var(--dim)}
+.info dd{margin:0;font-size:14px;color:#cfc9bf}
+.phones{padding-top:clamp(100px,16vh,180px);padding-bottom:clamp(120px,20vh,220px);overflow:hidden}
+.phones .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,4vw,80px);max-width:1080px;margin:clamp(56px,9vh,110px) auto 0;align-items:start}
+.ph .frame{aspect-ratio:9/16;border-radius:14px}
+.ph h3{font:500 clamp(22px,2vw,28px)/1.2 "Noto Serif TC",serif;margin:18px 0 4px}
+.ph p{margin:0;color:var(--mute);font-size:13px}
+.col2{margin-top:22%}
+.ai{padding-top:clamp(110px,18vh,200px);padding-bottom:clamp(110px,18vh,200px);position:relative;overflow:hidden}
+.ai::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(235,230,222,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(235,230,222,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(70% 60% at 50% 55%,#000,transparent);mask:radial-gradient(70% 60% at 50% 55%,#000,transparent);pointer-events:none}
+.ai-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;border-bottom:1px solid #2b2b2b;padding-bottom:22px}
+.ai-head h2{margin:0;font:500 clamp(64px,10vw,160px)/.9 "Noto Serif TC",serif;letter-spacing:.01em}
+.ai-head p{margin:0;font-size:16px;color:#cfc9bf;justify-self:end;text-align:right}
+.ai-head p span{color:var(--mute);font-size:14px}
+.ai-row{position:relative;display:flex;gap:clamp(14px,2vw,32px);margin-top:clamp(48px,8vh,96px);align-items:flex-start}
+.ai-it{flex:var(--r) 1 0}
+.ai-it .frame{aspect-ratio:var(--r)}
+.ai-it h3{font:500 clamp(20px,1.8vw,26px)/1.2 "Noto Serif TC",serif;margin:16px 0 2px}
+.ai-it p{margin:0;color:var(--mute);font-size:13px}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:3;background:#fff;box-shadow:0 0 18px 4px rgba(160,220,255,.7),0 0 60px 10px rgba(120,180,255,.35);opacity:0;pointer-events:none}
+.tag{position:absolute;left:10px;top:10px;z-index:2;font:600 11px/1 "Archivo",sans-serif;color:#000;background:var(--ink);padding:5px 7px;border-radius:2px}
+.links a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.links a:hover{border-color:currentColor}
+.strip{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,48px)}
+.track{display:flex;gap:clamp(20px,3vw,48px);align-items:flex-start;width:max-content;padding:30px var(--g);position:relative;background:#0c0c0c}
+.track::before,.track::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 16px,#1f1f1f 16px 28px)}
+.track::before{top:8px}.track::after{bottom:8px}
+.sf{flex:none}
+.sf .frame{height:min(50svh,460px)}
+.sf.h .frame{aspect-ratio:16/9}.sf.v .frame{aspect-ratio:9/16}
+.sf h3{font:500 24px/1.2 "Noto Serif TC",serif;margin:14px 0 2px}
+.sf p{margin:0;color:var(--mute);font-size:13px}
+.prog{height:1px;background:#262626;margin:0 var(--g);position:relative}
+.prog i{position:absolute;inset:0;background:var(--rec);transform:scaleX(0);transform-origin:left}
+.brands{padding-top:clamp(110px,18vh,200px);padding-bottom:clamp(70px,10vh,120px);overflow:hidden;white-space:nowrap}
+.brands div{font:500 clamp(70px,12vw,190px)/1 "Cormorant Garamond",serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(235,230,222,.3)}
+.brands b{font-weight:500;color:var(--ink);-webkit-text-stroke:0}
+.about{padding-top:clamp(70px,10vh,120px);padding-bottom:clamp(40px,6vh,80px)}
+.about h2{font:500 clamp(76px,15vw,240px)/.82 "Cormorant Garamond",serif;letter-spacing:-.035em;margin:0 0 clamp(36px,6vw,72px)}
+.about .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,96px);border-top:1px solid #2b2b2b;padding-top:28px}
+.about p{margin:0;color:#cfc9bf;max-width:28em;font-size:17px}
+.links{display:grid;gap:4px}
+.links div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.links span{font:400 13px/1 "Archivo",sans-serif;color:var(--dim)}
+.links em{font:italic 500 clamp(22px,2.2vw,30px)/1.2 "Cormorant Garamond","Noto Sans TC",serif;overflow-wrap:anywhere}
+.links .blank em{color:var(--dim)}
+footer{padding-top:24px;padding-bottom:28px;font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.cur{position:fixed;left:0;top:0;z-index:30;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--ink);color:#000;display:grid;place-items:center;font:600 13px/1 "Archivo",sans-serif;pointer-events:none;transform:scale(0)}
+.box{position:fixed;inset:0;z-index:40;background:rgba(5,5,5,.94);display:none;grid-template-rows:minmax(0,1fr) auto;gap:20px;padding:72px var(--g) 28px}
+.box.on{display:grid}
+.box .stage{display:grid;place-items:center;min-height:0}
+.box video{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.box .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px}
+.box h3{margin:0;font:500 clamp(26px,3vw,40px)/1.1 "Noto Serif TC",serif}
+.box p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.box button{font:500 14px/1 "Archivo","Noto Sans TC",sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.box button:hover{background:var(--ink);color:#000}
+@media(max-width:760px){.ai-row{flex-direction:column}.ai-it{width:100%;flex:none}.ai-it[style*=".5625"],.ai-it[style*=".745"]{width:70%;align-self:center}.ai-head{grid-template-columns:minmax(0,1fr)}.ai-head p{justify-self:start;text-align:left}.phones .row{grid-template-columns:minmax(0,1fr);max-width:300px}.col2{margin-top:0}.about .grid{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info .t{grid-column:1/-1}.ff{width:92vw}.meta{grid-template-columns:minmax(0,1fr) auto}.meta>:nth-child(2){display:none}.play span{display:none}.ghost{font-size:46vw}}
+@media(prefers-reduced-motion:reduce){.grain,.tc::before{animation:none}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><span>Simon Deng — Selected work</span><b id="count">0</b></div>
+<nav class="pad"><a href="#top">Simon Deng</a><div><a href="#work">Work</a><a href="#ai">AI</a><a href="#about">About</a></div></nav>
+
+<header class="intro" id="top">
+  <div class="reel" id="reel"><video src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
+  <span class="tc" id="tc">00:00:00:00</span>
+  <div class="name" id="name"><h1><span class="ln"><span>Simon</span></span><span class="ln"><span>Deng</span></span></h1></div>
+  <div class="meta"><span>影像創作者 Filmmaker｜拍攝・剪輯・3D 動態・AI 視覺特效</span><span>Taipei, Taiwan</span><button class="play" data-v="media/reel.mp4" data-t="Showreel 2026" data-s="精華片｜完整版製作中"><span>Showreel 2026</span><b><svg width="14" height="16" viewBox="0 0 22 24" aria-hidden="true"><path d="M3 1.5v21L20.5 12z" fill="currentColor"/></svg></b></button></div>
+</header>
+
+<div class="gap" aria-hidden="true"></div>
+
+<div id="work"></div>
+<div class="pad"><div class="chap"><h2>人物與紀錄</h2><span>Interview</span></div></div>
+<section class="feat" data-fx="shutter">
+  <div class="ghost">PORTRAIT</div>
+  <div class="ff">
+    <div class="frame" tabindex="0" role="button" data-v="media/interview.mp4" data-t="藝人訪問系列" data-s="拍攝・剪輯・混音・字幕"><video src="media/interview.mp4" poster="media/interview.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="fmt">16:9</span></div>
+    <dl class="info"><div class="m t"><h3>藝人訪問系列</h3></div><div class="m"><dt>Type</dt><dd>藝人訪問</dd></div><div class="m"><dt>Role</dt><dd>拍攝・剪輯・混音・字幕</dd></div><div class="m"><dt>Format</dt><dd>長片＋短影音</dd></div></dl>
+  </div>
+</section>
+
+<section class="phones pad">
+  <div class="chap"><h2>直式短影音</h2><span>Vertical</span></div>
+  <div class="row">
+    <div class="col" data-speed="-8"><div class="ph"><div class="frame" tabindex="0" role="button" data-v="media/ys.mp4" data-t="美容儀器開箱 01" data-s="剪輯"><video src="media/ys.mp4" poster="media/ys.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><h3>美容儀器開箱 01</h3><p>剪輯</p></div></div>
+    <div class="col col2" data-speed="10"><div class="ph"><div class="frame" tabindex="0" role="button" data-v="media/huoli.mp4" data-t="美容儀器開箱 02" data-s="剪輯"><video src="media/huoli.mp4" poster="media/huoli.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><h3>美容儀器開箱 02</h3><p>剪輯</p></div></div>
+    <div class="col" data-speed="-14"><div class="ph"><div class="frame" tabindex="0" role="button" data-v="media/adA.mp4" data-t="訓練儀器廣告" data-s="拍攝・剪輯・字幕・包裝"><video src="media/adA.mp4" poster="media/adA.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><h3>訓練儀器廣告</h3><p>拍攝・剪輯・字幕・包裝</p></div></div>
+  </div>
+</section>
+
+<div class="pad"><div class="chap"><h2>商業影像</h2><span>Commercial</span></div></div>
+<section class="feat" data-fx="iris">
+  <div class="ghost">STORY</div>
+  <div class="ff">
+    <div class="frame" tabindex="0" role="button" data-v="media/cen.mp4" data-t="美容店家專訪" data-s="拍攝・剪輯・3D 動態・中英字幕"><video src="media/cen.mp4" poster="media/cen.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="fmt">16:9</span></div>
+    <dl class="info"><div class="m t"><h3>美容店家專訪</h3></div><div class="m"><dt>Type</dt><dd>商業專訪</dd></div><div class="m"><dt>Role</dt><dd>拍攝・剪輯・3D 動態・中英字幕</dd></div><div class="m"><dt>Format</dt><dd>中英雙語</dd></div></dl>
+  </div>
+</section>
+
+<section class="ai pad" id="ai">
+  <div class="ai-head"><h2>AI 視覺特效</h2><p>AI 生成・換景與特效合成・3D 預演・動態設計<br><span>真實素材為底，AI 補上拍不到的畫面。</span></p></div>
+  <div class="ai-row">
+    <div class="ai-it" style="--r:.5625"><div class="frame" tabindex="0" role="button" data-v="media/caps.mp4" data-t="產品 AI 特效" data-s="AI 生成・3D・合成・混音"><video src="media/caps.mp4" poster="media/caps.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="scan"></i><span class="tag">AI</span></div><h3>產品 AI 特效</h3><p>AI 生成・3D・合成</p></div>
+    <div class="ai-it" style="--r:.745"><div class="frame" tabindex="0" role="button" data-v="media/aging.mp4" data-t="老化變形特效" data-s="AI 生成・變形合成"><video src="media/aging.mp4" poster="media/aging.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="scan"></i><span class="tag">AI</span></div><h3>老化變形特效</h3><p>AI 生成・變形合成</p></div>
+    <div class="ai-it" style="--r:1.7778"><div class="frame" tabindex="0" role="button" data-v="media/lion.mp4" data-t="AI 遊戲風短片" data-s="實拍素材・AI 角色合成・遊戲介面・配樂"><video src="media/lion.mp4" poster="media/lion.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="scan"></i><span class="tag">AI</span></div><h3>AI 遊戲風短片</h3><p>實拍素材・AI 角色合成・遊戲介面</p></div>
+  </div>
+</section>
+
+<section class="strip" id="strip">
+  <div class="pad"><div class="chap"><h2>創作與動態</h2><span>Motion &amp; stories</span></div></div>
+  <div class="track" id="track">
+    <div class="sf v"><div class="frame" tabindex="0" role="button" data-v="media/drop.mp4" data-t="產品動態設計" data-s="動態設計・3D"><video src="media/drop.mp4" poster="media/drop.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><h3>產品動態設計</h3><p>動態・3D</p></div>
+    <div class="sf v"><div class="frame" tabindex="0" role="button" data-v="media/yafen.mp4" data-t="運動員儀器體驗" data-s="拍攝・剪輯・動態設計"><video src="media/yafen.mp4" poster="media/yafen.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><h3>運動員儀器體驗</h3><p>拍攝・剪輯・動態</p></div>
+    <div class="sf v"><div class="frame" tabindex="0" role="button" data-v="media/fun.mp4" data-t="藝人娛樂短影音" data-s="拍攝・剪輯・混音・標題"><video src="media/fun.mp4" poster="media/fun.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><h3>藝人娛樂短影音</h3><p>拍攝・剪輯・混音</p></div>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</section>
+
+<section class="brands" aria-label="專長"><div id="brands"><b>Direction</b> · Cinematography · <b>Editing</b> · AI Imaging · <b>Motion</b> · Direction · <b>Cinematography</b></div></section>
+
+<section class="about pad" id="about">
+  <h2><span class="ln"><span>Simon</span></span><span class="ln"><span>Deng</span></span></h2>
+  <div class="grid">
+    <p>鄧家丞<br><span style="color:var(--mute)">影像創作者 Filmmaker｜拍攝・剪輯・3D 動態・AI 視覺特效</span></p>
+    <div class="links">
+      <div><span>Email</span><em><a href="mailto:platypusd312@gmail.com">platypusd312@gmail.com</a></em></div>
+      <div><span>Phone</span><em><a href="tel:+886987372416">0987 372 416</a></em></div>
+      <div><span>LINE</span><em>he2337733</em></div>
+      <div><span>Based in</span><em>Taipei, Taiwan</em></div>
+    </div>
+  </div>
+</section>
+<footer class="pad"><span>© 2026 Simon Deng</span><span>作品版權屬原委託方所有</span></footer>
+
+<div class="cur" id="cur" aria-hidden="true">Play</div>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-labelledby="bt"><div class="stage"><video id="bv" muted loop playsinline></video></div><div class="bar"><div><h3 id="bt"></h3><p id="bs"></p></div><button id="bclose">關閉 Esc</button></div></div>
+<div class="grain" id="grain" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let lenis=null;
+
+try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d"),d=x.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);$("#grain").style.backgroundImage=`url(${c.toDataURL()})`}catch(e){}
+
+const box=$("#box"),bv=$("#bv");
+const openBox=el=>{bv.src=el.dataset.v;$("#bt").textContent=el.dataset.t;$("#bs").textContent=el.dataset.s;box.classList.add("on");bv.play().catch(()=>{});lenis&&lenis.stop();$("#bclose").focus()};
+const closeBox=()=>{box.classList.remove("on");bv.pause();lenis&&lenis.start()};
+for(const el of $$("[data-v]")){el.addEventListener("click",()=>openBox(el));if(el.tagName!=="BUTTON")el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openBox(el)}})}
+$("#bclose").addEventListener("click",closeBox);
+box.addEventListener("click",e=>{if(e.target===box||e.target.classList.contains("stage"))closeBox()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()});
+
+const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}},{threshold:.15});
+for(const v of $$("main video,section video,header video"))io.observe(v);
+
+const tc=$("#tc"),rv=$("#reel video");
+const tick=()=>{const t=rv.currentTime||0,s=Math.floor(t),fr=Math.floor((t-s)*24);tc.textContent=`00:00:${String(s).padStart(2,"0")}:${String(fr).padStart(2,"0")}`;requestAnimationFrame(tick)};
+tick();
+
+
+const loader=$("#loader");
+if(!window.gsap||!window.ScrollTrigger||still){loader.remove();return}
+gsap.registerPlugin(ScrollTrigger);
+try{if(window.Lenis){lenis=new Lenis({lerp:.085});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);for(const a of $$('a[href^="#"]'))a.addEventListener("click",e=>{e.preventDefault();lenis.scrollTo(a.getAttribute("href"),{offset:-10,duration:1.6})})}}catch(e){lenis=null}
+
+const n={v:0};
+gsap.set(".name .ln>span",{yPercent:110});gsap.set(".meta",{opacity:0,y:20});gsap.set("#reel",{clipPath:"inset(18% 28% 18% 28%)"});
+lenis&&lenis.stop();
+gsap.timeline({delay:.2})
+  .to(n,{v:100,duration:1.6,ease:"power2.inOut",onUpdate:()=>$("#count").textContent=Math.round(n.v)})
+  .to(loader,{yPercent:-100,duration:1.1,ease:"expo.inOut",onComplete:()=>{loader.remove();lenis&&lenis.start()}})
+  .to(".name .ln>span",{yPercent:0,duration:1.4,ease:"expo.out",stagger:.1},"-=.45")
+  .to(".meta",{opacity:1,y:0,duration:1,ease:"power3.out"},"-=1");
+
+gsap.timeline({scrollTrigger:{trigger:".intro",start:"top top",end:"+=110%",pin:true,scrub:true}})
+  .fromTo("#reel",{clipPath:"inset(18% 28% 18% 28%)"},{clipPath:"inset(0% 0% 0% 0%)",ease:"none"},0)
+  .fromTo("#reel video",{scale:1.3},{scale:1,ease:"none"},0)
+  .to("#name",{scale:.4,ease:"none"},0);
+
+
+for(const c of $$(".chap")){
+  gsap.fromTo(c,{"--line":0},{"--line":1,duration:1.4,ease:"expo.inOut",scrollTrigger:{trigger:c,start:"top 90%"}});
+  gsap.fromTo(c.querySelector("h2"),{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:c,start:"top 88%"}});
+}
+
+for(const s of $$(".feat")){
+  const fr=s.querySelector(".frame"),vd=fr.querySelector("video"),gh=s.querySelector(".ghost"),cap=s.querySelectorAll(".info .m>*");
+  const iris=s.dataset.fx==="iris";
+  gsap.timeline({scrollTrigger:{trigger:s,start:"top top",end:"+=140%",pin:true,scrub:1}})
+    .fromTo(fr,{clipPath:iris?"circle(3% at 50% 50%)":"inset(49.6% 0% 49.6% 0%)"},{clipPath:iris?"circle(75% at 50% 50%)":"inset(0% 0% 0% 0%)",ease:"power3.inOut",duration:1},0)
+    .fromTo(vd,{scale:iris?1.7:1.4},{scale:1,ease:"power2.out",duration:1.3},0)
+    .fromTo(gh,{xPercent:iris?-5:12},{xPercent:iris?-40:-48,ease:"none",duration:1.8},0)
+    .fromTo(cap,{yPercent:110},{yPercent:0,stagger:.06,ease:"power3.out",duration:.45},.9)
+    .to({},{duration:.25});
+}
+
+gsap.matchMedia().add("(min-width:761px)",()=>{
+  for(const c of $$(".phones .col"))gsap.fromTo(c,{y:()=>-c.dataset.speed*7},{y:()=>c.dataset.speed*7,ease:"none",scrollTrigger:{trigger:".phones",start:"top bottom",end:"bottom top",scrub:true}});
+});
+for(const p of $$(".ph .frame"))gsap.fromTo(p,{clipPath:"inset(100% 0% 0% 0% round 14px)"},{clipPath:"inset(0% 0% 0% 0% round 14px)",duration:1.5,ease:"expo.inOut",scrollTrigger:{trigger:p,start:"top 88%"}});
+for(const p of $$(".ph video"))gsap.fromTo(p,{scale:1.35},{scale:1,duration:1.8,ease:"expo.out",scrollTrigger:{trigger:p,start:"top 88%"}});
+
+for(const it of $$(".ai-it")){
+  const fr=it.querySelector(".frame"),sc=it.querySelector(".scan"),vd=it.querySelector("video");
+  gsap.timeline({scrollTrigger:{trigger:it,start:"top 82%"}})
+    .set(sc,{opacity:1})
+    .fromTo(fr,{clipPath:"inset(0% 0% 100% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:1.6,ease:"power2.inOut"},0)
+    .fromTo(sc,{top:"0%"},{top:"100%",duration:1.6,ease:"power2.inOut"},0)
+    .fromTo(vd,{filter:"saturate(0) brightness(1.6)"},{filter:"saturate(1) brightness(1)",duration:1.2,ease:"power1.out"},.5)
+    .to(sc,{opacity:0,duration:.3});
+}
+gsap.fromTo(".ai-head h2",{yPercent:40,opacity:0},{yPercent:0,opacity:1,duration:1.3,ease:"expo.out",scrollTrigger:{trigger:".ai-head",start:"top 85%"}});
+gsap.matchMedia().add("(min-width:761px)",()=>{gsap.utils.toArray(".ai-it").forEach((el,i)=>gsap.fromTo(el,{y:(i-1)*-40},{y:(i-1)*40,ease:"none",scrollTrigger:{trigger:".ai",start:"top bottom",end:"bottom top",scrub:true}}))});
+
+const track=$("#track");
+const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
+gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#strip",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:self=>gsap.set("#prog",{scaleX:self.progress})}});
+for(const v of $$(".sf video"))gsap.fromTo(v,{xPercent:-6,scale:1.14},{xPercent:6,scale:1.14,ease:"none",scrollTrigger:{trigger:"#strip",start:"top top",end:()=>"+="+dist(),scrub:true,invalidateOnRefresh:true}});
+
+gsap.fromTo("#brands",{xPercent:0},{xPercent:-38,ease:"none",scrollTrigger:{trigger:".brands",start:"top bottom",end:"bottom top",scrub:true}});
+gsap.fromTo(".about h2 .ln>span",{yPercent:110},{yPercent:0,duration:1.4,ease:"expo.out",stagger:.1,scrollTrigger:{trigger:".about",start:"top 75%"}});
+gsap.from(".about .grid>*,.links>div",{opacity:0,y:24,duration:1,stagger:.08,ease:"power2.out",scrollTrigger:{trigger:".about .grid",start:"top 90%"}});
+
+if(matchMedia("(pointer:fine)").matches){
+  const cur=$("#cur"),qx=gsap.quickTo(cur,"x",{duration:.4,ease:"power3"}),qy=gsap.quickTo(cur,"y",{duration:.4,ease:"power3"});
+  addEventListener("pointermove",e=>{qx(e.clientX);qy(e.clientY)});
+  for(const el of $$(".frame")){el.style.cursor="none";el.addEventListener("pointerenter",()=>gsap.to(cur,{scale:1,duration:.35,ease:"power3.out"}));el.addEventListener("pointerleave",()=>gsap.to(cur,{scale:0,duration:.3}))}
+}
+addEventListener("load",()=>ScrollTrigger.refresh());
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
